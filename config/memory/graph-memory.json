@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "provider": "neo4j",
+  "uri": "bolt://memory-graph:7687",
+  "database": "neo4j",
+  "notes": "Optional graph-memory sidecar exposed through the docker compose graph-memory profile."
+}

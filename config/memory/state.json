@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "axes": {
+    "agentHarness": {
+      "status": "seeded",
+      "primaryCli": "copilot",
+      "webUi": "ttyd",
+      "browserRuntime": "lightpanda"
+    },
+    "agentMemory": {
+      "status": "seeded",
+      "markdown": "enabled",
+      "json": "enabled",
+      "graphDb": "optional"
+    },
+    "selfImprovementLoop": {
+      "status": "seeded",
+      "logs": "manual",
+      "validation": "pending-first-build"
+    }
+  }
+}

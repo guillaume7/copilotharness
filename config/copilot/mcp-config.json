@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "github-mcp-server": {
+      "command": "/usr/local/bin/github-mcp-server",
+      "args": [
+        "stdio"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "playwright": {
+      "type": "local",
+      "command": "/usr/local/bin/playwright-mcp",
+      "tools": [
+        "*"
+      ],
+      "args": [
+        "--headless"
+      ],
+      "env": {
+        "PLAYWRIGHT_MCP_CDP_ENDPOINT": "ws://127.0.0.1:9222",
+        "PLAYWRIGHT_MCP_OUTPUT_DIR": "${HOME}/.cache/playwright-mcp",
+        "PLAYWRIGHT_MCP_OUTPUT_MODE": "stdout"
+      }
+    }
+  }
+}

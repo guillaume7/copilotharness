@@ -1,0 +1,48 @@
+services:
+  copilot-station:
+    build:
+      context: .
+    container_name: copilot-station
+    ports:
+      - "${HOST_WEB_UI_PORT:-3000}:3000"
+      - "${HOST_LIGHTPANDA_PORT:-9222}:9222"
+    environment:
+      PUID: "${PUID:-1000}"
+      PGID: "${PGID:-1000}"
+      CHOWN_WORKSPACE: "${CHOWN_WORKSPACE:-false}"
+      GIT_USER_NAME: "${GIT_USER_NAME:-Copilot User}"
+      GIT_USER_EMAIL: "${GIT_USER_EMAIL:-copilot@example.invalid}"
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_PERSONAL_ACCESS_TOKEN:-}"
+      LIGHTPANDA_HOST: "0.0.0.0"
+      LIGHTPANDA_PORT: "9222"
+      WEB_UI_HOST: "0.0.0.0"
+      WEB_UI_PORT: "3000"
+      WEB_USERNAME: "${WEB_USERNAME:-}"
+      WEB_PASSWORD: "${WEB_PASSWORD:-}"
+      MEMORY_GRAPH_ENABLED: "${MEMORY_GRAPH_ENABLED:-false}"
+      MEMORY_GRAPH_URL: "bolt://memory-graph:7687"
+    volumes:
+      - copilot-home:/home/copilot
+      - ./workspace:/workspace
+    stdin_open: true
+    tty: true
+
+  memory-graph:
+    image: neo4j:5-community
+    container_name: copilot-memory-graph
+    profiles:
+      - graph-memory
+    ports:
+      - "${HOST_NEO4J_HTTP_PORT:-7474}:7474"
+      - "${HOST_NEO4J_BOLT_PORT:-7687}:7687"
+    environment:
+      NEO4J_AUTH: "${NEO4J_AUTH:-neo4j/change-me-now}"
+      NEO4J_server_memory_heap_initial__size: "256M"
+      NEO4J_server_memory_heap_max__size: "256M"
+      NEO4J_server_memory_pagecache_size: "256M"
+    volumes:
+      - neo4j-data:/data
+
+volumes:
+  copilot-home:
+  neo4j-data:
